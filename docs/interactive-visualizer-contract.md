@@ -977,3 +977,29 @@ new runtime state. Reduced-motion preferences are respected.
 
 Execution controls and synchronized data panels are
 implemented in subsequent B08 work packages.
+
+### 8.2 Typed HTTP Client
+
+The React application accesses FastAPI through a small typed
+client located in `web/src/api/`.
+
+TypeScript interfaces represent session configuration,
+navigation, execution state, source/Core information,
+machine control, metrics, results, and memory projections.
+
+HTTP requests use the relative `/api` prefix, allowing the
+Vite development proxy to forward requests to FastAPI.
+
+Session creation and inspection return SessionProjection
+directly. Execution and navigation commands return command
+metadata together with the synchronized projection.
+
+API errors preserve their HTTP status and structured
+diagnostic information when available.
+
+The client does not execute evaluator transitions,
+reconstruct missing historical states, or modify backend
+projection data.
+
+Frontend state management and interactive controls belong
+to subsequent B08 work packages.

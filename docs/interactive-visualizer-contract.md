@@ -943,3 +943,37 @@ sessions, authentication, or concurrent mutation guarantees.
 
 Frontend implementation and visual interaction behavior
 are addressed in subsequent B08 work packages.
+
+## 8. React Frontend
+
+### 8.1 Frontend Foundation and Visual Design
+
+The interactive client uses React, TypeScript, and Vite.
+Frontend source code is located in `web/`.
+
+During development, Vite proxies `/api` requests to
+the local FastAPI application.
+
+The main workspace prioritizes three areas:
+
+- Source/Core inspection, with future STG support.
+- Machine control and continuation stack.
+- Execution metrics and canonical result.
+
+The memory graph is initially collapsed. It supports
+contextual and expanded inspection modes.
+
+Every primary panel includes static contextual help,
+with explanations appropriate to its contents.
+
+The interface supports light and dark themes, with
+persistent user preference and system-aware defaults.
+
+Visual state changes use short, consistent animations
+for selections, panel transitions, and execution updates.
+
+Motion must not obscure execution semantics or introduce
+new runtime state. Reduced-motion preferences are respected.
+
+Execution controls and synchronized data panels are
+implemented in subsequent B08 work packages.

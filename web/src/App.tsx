@@ -1,6 +1,13 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { SourceEditor } from './components/SourceEditor'
+import { sessionApi, ApiError } from './api/client'
+import type {
+  CreateSessionRequest,
+  SessionProjection,
+} from './api/types'
+import { SessionSetup } from './components/SessionSetup'
+import { SessionOverview } from './components/SessionOverview'
 import './App.css'
 
 type Theme = 'light' | 'dark'
@@ -48,6 +55,45 @@ function App() {
   const [sourceDraft, setSourceDraft] = useState('main = 42')
   const [codeTab, setCodeTab] = useState<CodeTab>('source')
   const [graphMode, setGraphMode] = useState<GraphMode>('closed')
+  const [activeSession, setActiveSession] =
+  useState<SessionProjection | null>(null)
+
+const [creating, setCreating] = useState(false)
+const [createError, setCreateError] = useState<string | null>(null)
+
+const sourceModified =
+  activeSession !== null &&
+  sourceDraft !== activeSession.source_core.source
+
+async function handleCreateSession(
+  options: Omit<CreateSessionRequest, 'source'>,
+): Promise<void> {
+  if (creating) return
+
+  setCreating(true)
+  setCreateError(null)
+
+  try {
+    const projection = await sessionApi.createSession({
+      source: sourceDraft,
+      ...options,
+    })
+
+    setActiveSession(projection)
+  } catch (error) {
+    if (error instanceof ApiError) {
+      setCreateError(`HTTP ${error.status}: ${error.message}`)
+    } else {
+      setCreateError(
+        error instanceof Error
+          ? error.message
+          : 'Could not create the session.',
+      )
+    }
+  } finally {
+    setCreating(false)
+  }
+}
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -89,6 +135,11 @@ function App() {
           Execution controls will be added in B08.9
         </span>
       </div>
+
+      <SessionOverview
+        session={activeSession}
+        sourceModified={sourceModified}
+      />
 
       <main className="app-main">
         <div
@@ -159,15 +210,23 @@ function App() {
               className="code-content"
               key={codeTab}
             >
-              {codeTab === 'source' ? (
+              {codeTab === 'source' && (
                 <SourceEditor
                   source={sourceDraft}
                   onSourceChange={setSourceDraft}
                 />
-              ) : (
-                <div className="empty-state">
-                  <p>Create a session to inspect the Core representation.</p>
-                </div>
+              )}
+
+              <SessionSetup
+                source={sourceDraft}
+                busy={creating}
+                onCreate={handleCreateSession}
+              />
+
+              {createError && (
+                <p role="alert" className="session-error">
+                  {createError}
+                </p>
               )}
             </div>
 

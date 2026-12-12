@@ -5,11 +5,9 @@ export const examples = [
     source: 'main = 1 + 2',
   },
   {
-    id: 'sharing',
-    name: 'Lazy sharing',
-    source: `main =
-  let { x = 1 + 2 }
-  in x + x`,
+  id: 'sharing',
+  name: 'Lazy sharing',
+  source: 'main = let { x = 1 + 2 } in x + x',
   },
   {
     id: 'lists',

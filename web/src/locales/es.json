@@ -1,0 +1,118 @@
+
+{
+  "app": {
+    "subtitle": "Visualizador interactivo de evaluación",
+    "noSession": "No hay una sesión activa",
+    "session": "Sesión",
+    "controlsLater": "Los controles de ejecución se agregarán en B08.9",
+    "language": "Idioma",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "switchToLight": "Cambiar al tema claro",
+    "switchToDark": "Cambiar al tema oscuro"
+  },
+  "code": {
+    "title": "Código",
+    "subtitle": "Representaciones del programa",
+    "source": "Source",
+    "core": "Core",
+    "stg": "STG",
+    "stgUnavailable": "El soporte para STG se implementará en un milestone futuro"
+  },
+  "machine": {
+    "title": "Máquina",
+    "subtitle": "Control actual y continuaciones",
+    "control": "Control",
+    "stack": "Pila",
+    "noSession": "No hay una sesión activa",
+    "noFrames": "No hay continuaciones para mostrar.",
+    "frames": "frames de continuación"
+  },
+  "metrics": {
+    "title": "Métricas y resultado",
+    "subtitle": "Información acumulada de ejecución",
+    "reductions": "Reducciones",
+    "heapSlots": "Slots del heap",
+    "stackDepth": "Profundidad de pila",
+    "canonicalResult": "Resultado canónico",
+    "notAvailable": "No disponible",
+    "available": "Disponible"
+  },
+  "memory": {
+    "title": "Grafo de memoria",
+    "subtitle": "Objetos y referencias del heap",
+    "open": "Abrir grafo",
+    "close": "Cerrar",
+    "expand": "Expandir",
+    "contextualView": "Vista contextual",
+    "contextualTitle": "Grafo contextual",
+    "fullTitle": "Grafo completo del heap",
+    "contextualDescription": "Aquí aparecerán las referencias relacionadas con el estado de máquina inspeccionado.",
+    "fullDescription": "Aquí aparecerán todos los objetos almacenados del heap y sus conexiones.",
+    "comingSoon": "La visualización del grafo se implementa en B08.10"
+  },
+  "help": {
+    "button": "Ayuda",
+    "code": {
+      "title": "Representaciones del programa",
+      "description": "Source contiene el programa original. Core contiene su representación intermedia después del desugaring. El resaltado identificará expresiones asociadas al estado inspeccionado."
+    },
+    "machine": {
+      "title": "Máquina abstracta",
+      "description": "El control identifica la operación actual de la máquina. Los frames de la pila representan continuaciones pendientes y se procesa primero el frame superior."
+    },
+    "metrics": {
+      "title": "Métricas de ejecución",
+      "description": "Las métricas se acumulan durante la evaluación y la observación del resultado. El resultado canónico depende de la política de observación elegida."
+    },
+    "memory": {
+      "title": "Grafo de memoria",
+      "description": "Los nodos representan objetos almacenados en el heap y las aristas, referencias. La vista contextual se concentra en referencias relevantes. La vista completa incluye todos los objetos almacenados, que no necesariamente son alcanzables o están vivos para el recolector de basura."
+    }
+  },
+  "editor": {
+    "untitled": "Programa sin nombre",
+    "loadMenu": "Cargar / Ejemplos",
+    "loadFile": "Cargar archivo...",
+    "sourceCode": "Código fuente",
+    "placeholder": "Escribí tu programa aquí...",
+    "fileError": "No se pudo leer el archivo seleccionado."
+  },
+  "examples": {
+    "arithmetic": "Aritmética simple",
+    "sharing": "Compartición perezosa",
+    "lists": "Listas"
+  },
+  "session": {
+    "active": "Sesión activa",
+    "modified": "El código fue modificado. Creá otra sesión para evaluar estos cambios.",
+    "strategy": "Estrategia",
+    "status": "Estado",
+    "transition": "Transición",
+    "coreNodes": "Nodos Core",
+    "resultPolicy": "Política de resultado",
+    "traceMode": "Modo de trazas",
+    "advanced": "Opciones avanzadas",
+    "entry": "Definición de entrada",
+    "executionStepLimit": "Límite de pasos de evaluación",
+    "resultNodeLimit": "Límite de nodos del resultado",
+    "create": "Crear sesión",
+    "creating": "Creando sesión...",
+    "cbNeed": "Call by Need",
+    "cbValue": "Call by Value",
+    "whnfOnly": "Solo WHNF",
+    "materialize": "Materializar el valor completo",
+    "askAtWhnf": "Preguntar al llegar a WHNF",
+    "fullHistory": "Historial completo",
+    "events": "Eventos",
+    "metricsOnly": "Solo métricas",
+    "noSession": "Creá una sesión para inspeccionar la máquina.",
+    "createError": "No se pudo crear la sesión."
+  },
+  "coreViewer": {
+    "noCore": "No hay Core compilado",
+    "noCoreDescription": "Creá una sesión desde Source para inspeccionar su representación Core.",
+    "compiled": "Core compilado",
+    "nodes": "nodos"
+  }
+}

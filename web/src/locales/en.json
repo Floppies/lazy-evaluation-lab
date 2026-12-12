@@ -1,0 +1,117 @@
+{
+  "app": {
+    "subtitle": "Interactive evaluation visualizer",
+    "noSession": "No active session",
+    "session": "Session",
+    "controlsLater": "Execution controls will be added in B08.9",
+    "language": "Language",
+    "light": "Light",
+    "dark": "Dark",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
+  },
+  "code": {
+    "title": "Code",
+    "subtitle": "Program representations",
+    "source": "Source",
+    "core": "Core",
+    "stg": "STG",
+    "stgUnavailable": "STG support is planned for a future milestone"
+  },
+  "machine": {
+    "title": "Machine",
+    "subtitle": "Current control and continuations",
+    "control": "Control",
+    "stack": "Stack",
+    "noSession": "No active session",
+    "noFrames": "No continuation frames to display.",
+    "frames": "continuation frames"
+  },
+  "metrics": {
+    "title": "Metrics & Result",
+    "subtitle": "Accumulated execution information",
+    "reductions": "Reductions",
+    "heapSlots": "Heap slots",
+    "stackDepth": "Stack depth",
+    "canonicalResult": "Canonical result",
+    "notAvailable": "Not available",
+    "available": "Available"
+  },
+  "memory": {
+    "title": "Memory Graph",
+    "subtitle": "Heap objects and references",
+    "open": "Open graph",
+    "close": "Close",
+    "expand": "Expand",
+    "contextualView": "Contextual view",
+    "contextualTitle": "Contextual graph",
+    "fullTitle": "Full heap graph",
+    "contextualDescription": "References associated with the inspected machine state will appear here.",
+    "fullDescription": "All stored heap objects and connections will be displayed here.",
+    "comingSoon": "Graph visualization is implemented in B08.10"
+  },
+  "help": {
+    "button": "Help",
+    "code": {
+      "title": "Program representations",
+      "description": "Source contains the original mini-language program. Core contains its desugared intermediate representation. Highlighting will identify expressions associated with the inspected machine state."
+    },
+    "machine": {
+      "title": "Abstract machine",
+      "description": "Control identifies the current machine operation. Stack frames represent pending continuations, with the top frame handled first."
+    },
+    "metrics": {
+      "title": "Execution metrics",
+      "description": "Metrics are accumulated during evaluation and result observation. The canonical result depends on the selected result policy."
+    },
+    "memory": {
+      "title": "Memory graph",
+      "description": "Nodes represent stored heap objects and edges represent references. Contextual view focuses on relevant machine references. Full view includes all stored objects, which are not necessarily reachable or live for garbage collection."
+    }
+  },
+  "editor": {
+    "untitled": "Untitled program",
+    "loadMenu": "Load / Examples",
+    "loadFile": "Load file...",
+    "sourceCode": "Source code",
+    "placeholder": "Write your program here...",
+    "fileError": "Could not read the selected file."
+  },
+  "examples": {
+    "arithmetic": "Simple arithmetic",
+    "sharing": "Lazy sharing",
+    "lists": "Lists"
+  },
+  "session": {
+    "active": "Active session",
+    "modified": "Source modified. Create a new session to evaluate these changes.",
+    "strategy": "Strategy",
+    "status": "Status",
+    "transition": "Transition",
+    "coreNodes": "Core nodes",
+    "resultPolicy": "Result policy",
+    "traceMode": "Trace mode",
+    "advanced": "Advanced settings",
+    "entry": "Entry binding",
+    "executionStepLimit": "Execution step limit",
+    "resultNodeLimit": "Result node limit",
+    "create": "Create Session",
+    "creating": "Creating session...",
+    "cbNeed": "Call by Need",
+    "cbValue": "Call by Value",
+    "whnfOnly": "WHNF only",
+    "materialize": "Materialize complete value",
+    "askAtWhnf": "Ask at WHNF",
+    "fullHistory": "Full history",
+    "events": "Events",
+    "metricsOnly": "Metrics only",
+    "noSession": "Create a session to inspect the machine.",
+    "createError": "Could not create the session."
+  },
+  "coreViewer": {
+    "noCore": "No compiled Core available",
+    "noCoreDescription": "Create a session from Source to inspect its Core representation.",
+    "compiled": "Compiled Core",
+    "nodes": "nodes"
+  }
+}

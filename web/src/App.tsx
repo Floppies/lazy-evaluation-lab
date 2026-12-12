@@ -8,12 +8,14 @@ import type {
 } from './api/types'
 import { SessionSetup } from './components/SessionSetup'
 import { SessionOverview } from './components/SessionOverview'
+import { CoreViewer } from './components/CoreViewer'
+import { HelpTooltip } from './components/HelpTooltip'
+import { MemoryGraphPanel } from './components/MemoryGraphPanel'
+import type { GraphMode } from './components/MemoryGraphPanel'
 import './App.css'
 
 type Theme = 'light' | 'dark'
 type CodeTab = 'source' | 'core'
-type GraphMode = 'closed' | 'contextual' | 'full'
-
 const THEME_KEY = 'lazy-lab-theme'
 
 function initialTheme(): Theme {
@@ -129,17 +131,21 @@ async function handleCreateSession(
       <div className="status-strip" role="status">
         <div className="status-label">
           <span className="status-dot" aria-hidden="true" />
-          No active session
+          {activeSession
+            ? `Session ${activeSession.navigation.session_id.slice(0, 8)} · ${activeSession.execution.machine.status}`
+            : 'No active session'}
         </div>
         <span className="status-note">
           Execution controls will be added in B08.9
         </span>
       </div>
 
-      <SessionOverview
-        session={activeSession}
-        sourceModified={sourceModified}
-      />
+      {activeSession && (
+        <SessionOverview
+          session={activeSession}
+          sourceModified={sourceModified}
+        />
+      )}
 
       <main className="app-main">
         <div
@@ -210,23 +216,29 @@ async function handleCreateSession(
               className="code-content"
               key={codeTab}
             >
-              {codeTab === 'source' && (
-                <SourceEditor
-                  source={sourceDraft}
-                  onSourceChange={setSourceDraft}
+              {codeTab === 'source' ? (
+                <>
+                  <SourceEditor
+                    source={sourceDraft}
+                    onSourceChange={setSourceDraft}
+                  />
+
+                  <SessionSetup
+                    source={sourceDraft}
+                    busy={creating}
+                    onCreate={handleCreateSession}
+                  />
+
+                  {createError && (
+                    <p role="alert" className="session-error">
+                      {createError}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <CoreViewer
+                  core={activeSession?.source_core.core ?? null}
                 />
-              )}
-
-              <SessionSetup
-                source={sourceDraft}
-                busy={creating}
-                onCreate={handleCreateSession}
-              />
-
-              {createError && (
-                <p role="alert" className="session-error">
-                  {createError}
-                </p>
               )}
             </div>
 
@@ -242,26 +254,23 @@ async function handleCreateSession(
                   <h2 id="machine-title">Machine</h2>
                   <p>Current control and continuations</p>
                 </div>
-                <Help label="Machine">
-                  <p>
-                    Control describes the operation the abstract machine
-                    is currently performing.
-                  </p>
-                  <p>
-                    Stack frames represent pending computations and
-                    continuations. The top frame is handled first.
-                  </p>
-                </Help>
+                <HelpTooltip helpKey="machine" />
               </div>
 
               <div className="machine-section">
                 <span className="field-label">Control</span>
-                <span className="field-value">No active session</span>
+                <span className="field-value">
+                  {activeSession?.control_stack.control.kind ?? 'No active session'}
+                </span>
               </div>
 
               <div className="machine-section">
                 <span className="field-label">Stack</span>
-                <p className="muted">No continuation frames to display.</p>
+                <p className="muted">
+                  {activeSession
+                    ? `${activeSession.control_stack.stack.depth} continuation frames`
+                    : 'No continuation frames to display.'}
+                </p>
               </div>
             </section>
 
@@ -287,15 +296,15 @@ async function handleCreateSession(
               <div className="metric-grid">
                 <div className="metric-card">
                   <span className="field-label">Reductions</span>
-                  <strong>—</strong>
+                  <strong>{activeSession?.metrics_result.metrics.derived.semantic_reductions ?? '—'}</strong>
                 </div>
                 <div className="metric-card">
                   <span className="field-label">Heap slots</span>
-                  <strong>—</strong>
+                  <strong>{activeSession?.execution.machine.heap_slots ?? '—'}</strong>
                 </div>
                 <div className="metric-card">
                   <span className="field-label">Stack depth</span>
-                  <strong>—</strong>
+                  <strong>{activeSession?.execution.machine.stack_depth ?? '—'}</strong>
                 </div>
               </div>
 
@@ -307,96 +316,10 @@ async function handleCreateSession(
           </div>
         </div>
 
-        <section
-          className={`panel memory-panel memory-panel--${graphMode}`}
-          aria-labelledby="memory-title"
-        >
-          <div className="panel-header memory-header">
-            <div className="memory-heading">
-              <div>
-                <h2 id="memory-title">Memory Graph</h2>
-                <p>Heap objects and references</p>
-              </div>
-              <Help label="Memory graph">
-                <p>
-                  Heap nodes represent stored objects such as thunks,
-                  closures, constructors, and indirections.
-                </p>
-                <p>
-                  Contextual inspection focuses on references related to
-                  machine control and continuations. Full inspection
-                  includes all stored heap objects.
-                </p>
-                <p>
-                  Stored objects are not necessarily reachable or live
-                  from a garbage collector's perspective.
-                </p>
-              </Help>
-            </div>
-
-            <div className="graph-actions">
-              {graphMode === 'closed' ? (
-                <button
-                  type="button"
-                  className="action-button"
-                  onClick={() => setGraphMode('contextual')}
-                  aria-expanded={false}
-                  aria-controls="graph-content"
-                >
-                  Open graph
-                </button>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    className="action-button"
-                    onClick={() => setGraphMode(
-                      graphMode === 'full' ? 'contextual' : 'full'
-                    )}
-                  >
-                    {graphMode === 'full' ? 'Contextual view' : 'Expand'}
-                  </button>
-                  <button
-                    type="button"
-                    className="action-button action-button--subtle"
-                    onClick={() => setGraphMode('closed')}
-                    aria-expanded={true}
-                    aria-controls="graph-content"
-                  >
-                    Close
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-
-          <div
-            id="graph-content"
-            className="graph-reveal"
-            aria-hidden={graphMode === 'closed'}
-          >
-            <div className="graph-reveal__inner">
-              <div className="graph-placeholder" key={graphMode}>
-                <div className="graph-placeholder__icon" aria-hidden="true">
-                  ◎
-                </div>
-                <h3>
-                  {graphMode === 'full'
-                    ? 'Full heap graph'
-                    : 'Contextual graph'}
-                </h3>
-                <p>
-                  {graphMode === 'full'
-                    ? 'All stored heap objects and connections will be displayed here.'
-                    : 'References associated with the inspected machine state will appear here.'}
-                </p>
-                <span className="placeholder-label">
-                  Graph visualization is implemented in B08.10
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <MemoryGraphPanel
+          mode={graphMode}
+          onModeChange={setGraphMode}
+        />
       </main>
     </div>
   )

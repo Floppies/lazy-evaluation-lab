@@ -62,7 +62,7 @@ export function CodePanel({
             type="button"
             role="tab"
             aria-selected={tab === value}
-            aria-controls="code-content"
+            aria-controls={`${value}-content`}
             className={tab === value ? 'tab tab--active' : 'tab'}
             onClick={() => setTab(value)}
           >
@@ -82,53 +82,57 @@ export function CodePanel({
       </div>
 
       <div
-        id="code-content"
+        id="source-content"
         role="tabpanel"
-        aria-labelledby={`${tab}-tab`}
+        aria-labelledby="source-tab"
         className="code-content"
-        key={tab}
+        hidden={tab !== 'source'}
       >
-        {tab === 'source' ? (
-          <>
-            <SourceEditor
-              source={source}
-              onSourceChange={onSourceChange}
-              name={sourceName}
-              onNameChange={setSourceName}
-            />
+        <SourceEditor
+          source={source}
+          onSourceChange={onSourceChange}
+          name={sourceName}
+          onNameChange={setSourceName}
+        />
 
-            <SessionSetup
-              source={source}
-              busy={creating}
-              onCreate={onCreate}
-            />
-            
-            {createError && (
-              <div role="alert" className="session-error">
-                <strong>{createError.title}</strong>
+        <SessionSetup
+          source={source}
+          busy={creating}
+          onCreate={onCreate}
+        />
 
-                {(createError.detail || createError.status !== undefined) && (
-                  <div className="session-error__technical">
-                    <span>
-                      {messages.errors.technicalDetails}
-                      {createError.status !== undefined
-                        ? ` · HTTP ${createError.status}`
-                        : ''}
-                    </span>
+        {createError && (
+          <div role="alert" className="session-error">
+            <strong>{createError.title}</strong>
 
-                    {createError.detail && (
-                      <code>{createError.detail}</code>
-                    )}
-                  </div>
+            {(createError.detail || createError.status !== undefined) && (
+              <div className="session-error__technical">
+                <span>
+                  {messages.errors.technicalDetails}
+                  {createError.status !== undefined
+                    ? ` · HTTP ${createError.status}`
+                    : ''}
+                </span>
+
+                {createError.detail && (
+                  <code>{createError.detail}</code>
                 )}
               </div>
             )}
-          </>
-        ) : (
-          <CoreViewer
-            core={session?.source_core.core ?? null}
-          />
+          </div>
         )}
+      </div>
+
+      <div
+        id="core-content"
+        role="tabpanel"
+        aria-labelledby="core-tab"
+        className="code-content"
+        hidden={tab !== 'core'}
+      >
+        <CoreViewer
+          core={session?.source_core.core ?? null}
+        />
       </div>
     </section>
   )

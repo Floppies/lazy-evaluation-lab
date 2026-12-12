@@ -249,6 +249,10 @@
   animation: reveal 200ms ease both;
 }
 
+.code-content[hidden] {
+  display: none;
+}
+
 .code-content pre {
   overflow-x: auto;
   margin: 20px 0 0;

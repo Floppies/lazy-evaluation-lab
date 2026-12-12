@@ -1028,9 +1028,12 @@ User-facing labels and educational help content are stored
 outside React components in locale-specific JSON resources.
 
 Translation resources use stable keys shared across
-supported languages. English is the initial interface
-language; Spanish resources may be selected independently
-of the execution session.
+supported languages. English and Spanish localization resources are supported.
+The initial interface language follows the browser language
+when supported, falling back to English otherwise.
+
+An explicit language selection is persisted locally and
+takes precedence over the browser preference.
 
 Contextual help provides static explanations of machine
 operations, continuation frames, evaluation metrics,
@@ -1063,6 +1066,13 @@ The Code panel provides three representation tabs:
 Session creation controls are available only in the
 Source tab. Switching representations does not create,
 reset, or advance an execution session.
+
+Switching between Source and Core preserves the source
+draft, program name, and pending session configuration.
+
+Inactive representation panels remain mounted but hidden.
+Tab navigation must not reset editor state or session
+configuration.
 
 The Source editor supports direct text editing, loading
 a local text file, and selecting built-in example programs.

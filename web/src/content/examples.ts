@@ -15,3 +15,5 @@ export const examples = [
     source: 'main = [1, 2, 3]',
   },
 ] as const
+
+export type ExampleId = (typeof examples)[number]['id']

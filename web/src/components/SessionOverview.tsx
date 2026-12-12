@@ -36,7 +36,11 @@ export function SessionOverview({
       <dl>
         <div>
           <dt>{labels.strategy}</dt>
-          <dd>{execution.config.strategy}</dd>
+          <dd>
+            {execution.config.strategy === 'CBNEED'
+              ? `${labels.cbNeed} (CBNEED)`
+              : `${labels.cbValue} (CBV)`}
+          </dd>
         </div>
         <div>
           <dt>{labels.status}</dt>

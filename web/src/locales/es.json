@@ -78,7 +78,8 @@
     "placeholder": "Escribí tu programa aquí...",
     "fileError": "No se pudo leer el archivo seleccionado.",
     "select": "Carga un archivo o un ejemplo",
-    "selectFile": "Selecciona tu archivo"
+    "selectFile": "Selecciona tu archivo",
+    "programName": "Nombre del programa"
   },
   "examples": {
     "arithmetic": "Aritmética simple",

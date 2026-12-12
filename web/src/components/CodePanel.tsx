@@ -5,7 +5,7 @@ import type {
 } from '../api/types'
 import { useI18n } from '../i18n'
 import { HelpTooltip } from './HelpTooltip'
-import { SourceEditor } from './SourceEditor'
+import { SourceEditor, type SourceName } from './SourceEditor'
 import { SessionSetup } from './SessionSetup'
 import { CoreViewer } from './CoreViewer'
 
@@ -32,6 +32,9 @@ export function CodePanel({
 }: CodePanelProps) {
   const [tab, setTab] = useState<CodeTab>('source')
   const { messages } = useI18n()
+  const [sourceName, setSourceName] = useState<SourceName>({
+    kind: 'untitled',
+  })
 
   return (
     <section className="panel code-panel" aria-labelledby="code-title">
@@ -86,6 +89,8 @@ export function CodePanel({
             <SourceEditor
               source={source}
               onSourceChange={onSourceChange}
+              name={sourceName}
+              onNameChange={setSourceName}
             />
 
             <SessionSetup

@@ -16,8 +16,29 @@
 }
 
 .source-editor__filename {
-  color: var(--muted);
-  font-size: 0.82rem;
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text);
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.source-editor__filename:hover,
+.source-editor__filename:focus {
+  border-color: var(--border);
+  background: var(--surface-alt);
+}
+
+.source-editor__filename:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .source-editor__toolbar select {

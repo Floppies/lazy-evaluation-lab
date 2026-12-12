@@ -77,7 +77,8 @@
     "placeholder": "Write your program here...",
     "fileError": "Could not read the selected file.",
     "select": "Load source code or example",
-    "selectFile": "Select source file"
+    "selectFile": "Select source file",
+    "programName": "Program Name"
   },
   "examples": {
     "arithmetic": "Simple arithmetic",

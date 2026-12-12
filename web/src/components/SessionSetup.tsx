@@ -6,6 +6,7 @@ import type {
   Strategy,
   TraceMode,
 } from '../api/types'
+import { useI18n } from '../i18n'
 
 type SessionOptions = Omit<CreateSessionRequest, 'source'>
 
@@ -20,6 +21,8 @@ export function SessionSetup({
   busy,
   onCreate,
 }: SessionSetupProps) {
+  const { messages } = useI18n()
+  const labels = messages.session
   const [strategy, setStrategy] = useState<Strategy>('CBNEED')
   const [resultPolicy, setResultPolicy] =
     useState<ResultPolicy>('WHNF_ONLY')
@@ -55,55 +58,55 @@ export function SessionSetup({
     <form className="session-setup" onSubmit={handleSubmit}>
       <div className="session-setup__fields">
         <label>
-          Strategy
+          {labels.strategy}
           <select
             value={strategy}
             onChange={event =>
               setStrategy(event.target.value as Strategy)
             }
           >
-            <option value="CBNEED">Call by Need</option>
-            <option value="CBV">Call by Value</option>
+            <option value="CBNEED">{labels.cbNeed}</option>
+            <option value="CBV">{labels.cbValue}</option>
           </select>
         </label>
 
         <label>
-          Result policy
+          {labels.resultPolicy}
           <select
             value={resultPolicy}
             onChange={event =>
               setResultPolicy(event.target.value as ResultPolicy)
             }
           >
-            <option value="WHNF_ONLY">WHNF only</option>
+            <option value="WHNF_ONLY">{labels.whnfOnly}</option>
             <option value="MATERIALIZE_COMPLETE_VALUE">
-              Materialize complete value
+              {labels.materialize}
             </option>
-            <option value="ASK_AT_WHNF">Ask at WHNF</option>
+            <option value="ASK_AT_WHNF">{labels.askAtWhnf}</option>
           </select>
         </label>
 
         <label>
-          Trace mode
+          {labels.traceMode}
           <select
             value={traceMode}
             onChange={event =>
               setTraceMode(event.target.value as TraceMode)
             }
           >
-            <option value="FULL">Full history</option>
-            <option value="EVENTS">Events</option>
-            <option value="METRICS_ONLY">Metrics only</option>
+            <option value="FULL">{labels.fullHistory}</option>
+            <option value="EVENTS">{labels.events}</option>
+            <option value="METRICS_ONLY">{labels.metricsOnly}</option>
           </select>
         </label>
       </div>
 
       <details className="session-setup__advanced">
-        <summary>Advanced settings</summary>
+        <summary>{labels.advanced}</summary>
 
         <div className="session-setup__fields">
           <label>
-            Entry binding
+            {labels.entry}
             <input
               type="text"
               value={entry}
@@ -113,7 +116,7 @@ export function SessionSetup({
           </label>
 
           <label>
-            Execution step limit
+            {labels.executionStepLimit}
             <input
               type="number"
               min="1"
@@ -127,7 +130,7 @@ export function SessionSetup({
           </label>
 
           <label>
-            Result node limit
+            {labels.resultNodeLimit}
             <input
               type="number"
               min="1"
@@ -147,7 +150,7 @@ export function SessionSetup({
         className="session-setup__submit"
         disabled={busy || !valid}
       >
-        {busy ? 'Creating session…' : 'Create Session'}
+        {busy ? labels.creating : labels.create}
       </button>
     </form>
   )

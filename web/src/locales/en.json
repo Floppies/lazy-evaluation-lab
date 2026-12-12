@@ -75,7 +75,9 @@
     "loadFile": "Load file...",
     "sourceCode": "Source code",
     "placeholder": "Write your program here...",
-    "fileError": "Could not read the selected file."
+    "fileError": "Could not read the selected file.",
+    "select": "Load source code or example",
+    "selectFile": "Select source file"
   },
   "examples": {
     "arithmetic": "Simple arithmetic",
@@ -106,7 +108,8 @@
     "events": "Events",
     "metricsOnly": "Metrics only",
     "noSession": "Create a session to inspect the machine.",
-    "createError": "Could not create the session."
+    "createError": "Could not create the session.",
+    "sessionOverview": "Session overview"
   },
   "coreViewer": {
     "noCore": "No compiled Core available",

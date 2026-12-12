@@ -76,7 +76,9 @@
     "loadFile": "Cargar archivo...",
     "sourceCode": "Código fuente",
     "placeholder": "Escribí tu programa aquí...",
-    "fileError": "No se pudo leer el archivo seleccionado."
+    "fileError": "No se pudo leer el archivo seleccionado.",
+    "select": "Carga un archivo o un ejemplo",
+    "selectFile": "Selecciona tu archivo"
   },
   "examples": {
     "arithmetic": "Aritmética simple",
@@ -107,7 +109,8 @@
     "events": "Eventos",
     "metricsOnly": "Solo métricas",
     "noSession": "Creá una sesión para inspeccionar la máquina.",
-    "createError": "No se pudo crear la sesión."
+    "createError": "No se pudo crear la sesión.",
+    "sessionOverview": "Resumen de sesión"
   },
   "coreViewer": {
     "noCore": "No hay Core compilado",

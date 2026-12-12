@@ -2,6 +2,7 @@
 import { useRef, useState, type ChangeEvent } from 'react'
 import { examples } from '../content/examples' 
 import './SourceEditor.css'
+import { useI18n } from '../i18n'
 
 interface SourceEditorProps {
   source: string
@@ -12,6 +13,8 @@ export function SourceEditor({
   source,
   onSourceChange,
 }: SourceEditorProps) {
+  const { messages } = useI18n()
+  const labels = messages.editor
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [fileName, setFileName] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -55,7 +58,7 @@ export function SourceEditor({
       setFileName(file.name)
       setError(null)
     } catch {
-      setError('Could not read the selected file.')
+      setError(labels.fileError)
     }
   }
 
@@ -63,20 +66,20 @@ export function SourceEditor({
     <div className="source-editor">
       <div className="source-editor__toolbar">
         <span className="source-editor__filename">
-          {fileName ?? 'Untitled program'}
+          {fileName ?? labels.untitled}
         </span>
 
         <select
-          aria-label="Load source code or example"
+          aria-label={labels.select}
           value=""
           onChange={handleSelection}
         >
-          <option value="">Load / Examples</option>
-          <option value="file">Load file…</option>
+          <option value="">{labels.loadMenu}</option>
+          <option value="file">{labels.loadFile}</option>
 
           {examples.map(example => (
             <option key={example.id} value={example.id}>
-              {example.name}
+              {messages.examples[example.id]}
             </option>
           ))}
         </select>
@@ -87,12 +90,12 @@ export function SourceEditor({
           accept=".txt,.hs,.lazy"
           hidden
           onChange={handleFileSelected}
-          aria-label="Select source file"
+          aria-label={labels.selectFile}
         />
       </div>
 
       <label htmlFor="source-code" className="source-editor__label">
-        Source code
+        {labels.sourceCode}
       </label>
 
       <textarea
@@ -105,7 +108,7 @@ export function SourceEditor({
         }}
         spellCheck={false}
         rows={12}
-        placeholder="Write your program here..."
+        placeholder={labels.placeholder}
       />
 
       {error && (

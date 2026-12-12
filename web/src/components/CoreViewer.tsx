@@ -1,5 +1,6 @@
 
 import type { CoreNode, SessionProjection } from '../api/types'
+import { useI18n } from '../i18n'
 import './CoreViewer.css'
 
 interface CoreViewerProps {
@@ -28,13 +29,15 @@ function attributeSummary(node: CoreNode): string {
 }
 
 export function CoreViewer({ core }: CoreViewerProps) {
+  const { messages } = useI18n()
+  const labels = messages.coreViewer
+  
   if (!core) {
     return (
       <div className="empty-state">
-        <strong>No compiled Core available</strong>
+        <strong>{labels.noCore}</strong>
         <p>
-          Create a session from the Source tab to inspect
-          its Core representation.
+          {labels.noCoreDescription}
         </p>
       </div>
     )
@@ -43,8 +46,8 @@ export function CoreViewer({ core }: CoreViewerProps) {
   return (
     <div className="core-viewer">
       <div className="core-viewer__header">
-        <strong>Compiled Core</strong>
-        <span>{core.nodes.length} nodes</span>
+        <strong>{labels.compiled}</strong>
+        <span>{core.nodes.length} {labels.nodes}</span>
       </div>
 
       <ol className="core-viewer__nodes">

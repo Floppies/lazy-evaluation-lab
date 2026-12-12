@@ -14,4 +14,4 @@ export const examples = [
     name: 'Lists',
     source: 'main = [1, 2, 3]',
   },
-]
+] as const

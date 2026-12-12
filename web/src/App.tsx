@@ -7,9 +7,23 @@ import { MemoryGraphPanel, type GraphMode } from './components/MemoryGraphPanel'
 import { MetricsPanel } from './components/MetricsPanel'
 import { SessionOverview } from './components/SessionOverview'
 import { useI18n, type Language } from './i18n'
+import { localizeExecutionStatus } from './utils/executionStatus'
 import './App.css'
 
 type Theme = 'light' | 'dark'
+
+type CreateErrorKind =
+  | 'validation'
+  | 'conflict'
+  | 'server'
+  | 'network'
+  | 'unknown'
+
+interface CreateErrorState {
+  kind: CreateErrorKind
+  status?: number
+  detail?: string
+}
 
 const THEME_KEY = 'lazy-lab-theme'
 
@@ -34,7 +48,8 @@ function App() {
   const [activeSession, setActiveSession] =
     useState<SessionProjection | null>(null)
   const [creating, setCreating] = useState(false)
-  const [createError, setCreateError] = useState<string | null>(null)
+  const [createError, setCreateError] =
+  useState<CreateErrorState | null>(null)
 
   const sourceModified =
     activeSession !== null &&
@@ -62,13 +77,33 @@ function App() {
       setActiveSession(projection)
     } catch (error) {
       if (error instanceof ApiError) {
-        setCreateError(`HTTP ${error.status}: ${error.message}`)
+        let kind: CreateErrorKind = 'unknown'
+
+        if (error.status === 422) {
+          kind = 'validation'
+        } else if (error.status === 409) {
+          kind = 'conflict'
+        } else if (error.status >= 500) {
+          kind = 'server'
+        }
+
+        setCreateError({
+          kind,
+          status: error.status,
+          detail: error.message,
+        })
+      } else if (error instanceof TypeError) {
+        setCreateError({
+          kind: 'network',
+          detail: error.message,
+        })
       } else {
-        setCreateError(
-          error instanceof Error
+        setCreateError({
+          kind: 'unknown',
+          detail: error instanceof Error
             ? error.message
-            : messages.session.createError,
-        )
+            : undefined,
+        })
       }
     } finally {
       setCreating(false)
@@ -76,6 +111,15 @@ function App() {
   }
 
   const nextTheme = theme === 'light' ? 'dark' : 'light'
+
+  const createErrorDisplay = createError
+    ? {
+        title: messages.errors[createError.kind],
+        status: createError.status,
+        detail: createError.detail,
+      }
+    : null
+
 
   return (
     <div className="app-shell">
@@ -126,7 +170,10 @@ function App() {
         <div className="status-label">
           <span className="status-dot" aria-hidden="true" />
           {activeSession
-            ? `${messages.app.session} ${activeSession.navigation.session_id.slice(0, 8)} · ${activeSession.execution.machine.status}`
+            ? `${messages.app.session} ${activeSession.navigation.session_id.slice(0, 8)} · ${localizeExecutionStatus(
+                activeSession.execution.machine.status,
+                messages.executionStatus,
+              )}`
             : messages.app.noSession}
         </div>
         <span className="status-note">{messages.app.controlsLater}</span>
@@ -150,7 +197,7 @@ function App() {
             onSourceChange={setSourceDraft}
             session={activeSession}
             creating={creating}
-            createError={createError}
+            createError={createErrorDisplay}
             onCreate={handleCreateSession}
           />
 

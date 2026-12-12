@@ -16,7 +16,11 @@ interface CodePanelProps {
   onSourceChange: (source: string) => void
   session: SessionProjection | null
   creating: boolean
-  createError: string | null
+  createError: {
+    title: string
+    status?: number
+    detail?: string
+  } | null
   onCreate: (
     options: Omit<CreateSessionRequest, 'source'>
   ) => Promise<void>
@@ -98,11 +102,26 @@ export function CodePanel({
               busy={creating}
               onCreate={onCreate}
             />
-
+            
             {createError && (
-              <p role="alert" className="session-error">
-                {createError}
-              </p>
+              <div role="alert" className="session-error">
+                <strong>{createError.title}</strong>
+
+                {(createError.detail || createError.status !== undefined) && (
+                  <div className="session-error__technical">
+                    <span>
+                      {messages.errors.technicalDetails}
+                      {createError.status !== undefined
+                        ? ` · HTTP ${createError.status}`
+                        : ''}
+                    </span>
+
+                    {createError.detail && (
+                      <code>{createError.detail}</code>
+                    )}
+                  </div>
+                )}
+              </div>
             )}
           </>
         ) : (

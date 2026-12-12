@@ -549,8 +549,37 @@
 }
 
 .session-error {
-  color: #dc2626;
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid #dc2626;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
   font-size: 0.85rem;
+}
+
+.session-error > strong {
+  color: #dc2626;
+}
+
+.session-error__technical {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.session-error__technical code {
+  display: block;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .session-overview {

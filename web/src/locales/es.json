@@ -118,5 +118,22 @@
     "noCoreDescription": "Creá una sesión desde Source para inspeccionar su representación Core.",
     "compiled": "Core compilado",
     "nodes": "nodos"
+  },
+  "executionStatus": {
+    "RUNNING": "En curso",
+    "COMPLETED": "Completada",
+    "BLACKHOLE_DETECTED": "Blackhole detectado",
+    "CYCLIC_INITIALIZATION_DETECTED": "Inicialización cíclica detectada",
+    "STEP_LIMIT_REACHED": "Límite de pasos alcanzado",
+    "RESULT_LIMIT_REACHED": "Límite de nodos del resultado alcanzado",
+    "RUNTIME_ERROR": "Error de ejecución"
+  },
+  "errors": {
+    "validation": "No se pudo crear la sesión. Revisá el código fuente y la configuración.",
+    "conflict": "La operación solicitada no está permitida en el estado actual de la sesión.",
+    "server": "El servidor encontró un error.",
+    "network": "No se pudo conectar con el backend. Verificá que FastAPI esté ejecutándose.",
+    "unknown": "Ocurrió un error inesperado al crear la sesión.",
+    "technicalDetails": "Detalles técnicos"
   }
 }

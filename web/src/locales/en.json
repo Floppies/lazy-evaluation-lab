@@ -117,5 +117,22 @@
     "noCoreDescription": "Create a session from Source to inspect its Core representation.",
     "compiled": "Compiled Core",
     "nodes": "nodes"
+  },
+  "executionStatus": {
+    "RUNNING": "In progress",
+    "COMPLETED": "Completed",
+    "BLACKHOLE_DETECTED": "Blackhole detected",
+    "CYCLIC_INITIALIZATION_DETECTED": "Cyclic initialization detected",
+    "STEP_LIMIT_REACHED": "Step limit reached",
+    "RESULT_LIMIT_REACHED": "Result limit reached",
+    "RUNTIME_ERROR": "Runtime error"
+  },
+  "errors": {
+    "validation": "Could not create the session. Check the source code and configuration.",
+    "conflict": "The requested operation is not allowed in the current session state.",
+    "server": "The server encountered an error.",
+    "network": "Could not connect to the backend. Check that FastAPI is running.",
+    "unknown": "An unexpected error occurred while creating the session.",
+    "technicalDetails": "Technical details"
   }
 }

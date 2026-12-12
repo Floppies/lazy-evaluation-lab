@@ -1,5 +1,6 @@
 
 import type { SessionProjection } from '../api/types'
+import { localizeExecutionStatus } from '../utils/executionStatus'
 import { useI18n } from '../i18n'
 
 interface SessionOverviewProps {
@@ -44,7 +45,12 @@ export function SessionOverview({
         </div>
         <div>
           <dt>{labels.status}</dt>
-          <dd>{execution.machine.status}</dd>
+          <dd>
+            {localizeExecutionStatus(
+              execution.machine.status,
+              messages.executionStatus,
+            )}
+          </dd>
         </div>
         <div>
           <dt>{labels.transition}</dt>

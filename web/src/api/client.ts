@@ -89,6 +89,13 @@ async function request<T>(
   try {
     data = JSON.parse(text)
   } catch {
+    if (!response.ok) {
+      throw new ApiError(
+        response.status,
+        text || `HTTP ${response.status}`,
+      )
+    }
+
     throw new Error(
       `API returned invalid JSON (HTTP ${response.status})`,
     )

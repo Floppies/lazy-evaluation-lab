@@ -1003,3 +1003,125 @@ projection data.
 
 Frontend state management and interactive controls belong
 to subsequent B08 work packages.
+
+### 8.3 Workspace Layout, Themes, and Contextual Help
+
+The React application uses a component-based workspace with
+three primary areas:
+
+- Code: editable Source and read-only Core inspection.
+- Machine: execution control and continuation stack.
+- Metrics & Result: accumulated metrics and canonical result.
+
+The Memory Graph is initially collapsed and provides
+contextual and full inspection modes.
+
+The STG representation remains disabled until backend
+support is implemented. The frontend must not synthesize
+STG representations from Core.
+
+Each primary area is implemented as an independent React
+component. App.tsx coordinates shared application state,
+session information, and workspace layout.
+
+User-facing labels and educational help content are stored
+outside React components in locale-specific JSON resources.
+
+Translation resources use stable keys shared across
+supported languages. English is the initial interface
+language; Spanish resources may be selected independently
+of the execution session.
+
+Contextual help provides static explanations of machine
+operations, continuation frames, evaluation metrics,
+result observation, and heap representations.
+
+Help content is educational metadata. It does not inspect
+or mutate the evaluator.
+
+The interface supports light and dark themes. User theme
+selection is persisted locally, and the operating system
+color preference provides the initial default.
+
+UI transitions and animations support panel expansion,
+selection changes, tab navigation, and contextual help.
+
+Animations must not imply evaluator transitions that have
+not occurred or modify execution state.
+
+Reduced-motion preferences are respected.
+
+### 8.4 Source Editing and Initial Session Creation
+
+The Code panel provides three representation tabs:
+
+- Source: editable program text and session configuration.
+- Core: read-only inspection of the compiled Core program.
+- STG: unavailable until corresponding backend support
+  is implemented.
+
+Session creation controls are available only in the
+Source tab. Switching representations does not create,
+reset, or advance an execution session.
+
+The Source editor supports direct text editing, loading
+a local text file, and selecting built-in example programs.
+
+Local files are read through the browser File API using
+File.text(). The selected file content becomes the current
+source draft. Loading a file does not submit or execute
+the program automatically.
+
+Built-in examples are maintained separately from React
+components and must conform to the mini-language grammar.
+
+The source draft is independent from the compiled program
+and execution state of the active session.
+
+Editing the source draft does not mutate an existing session,
+its Core program, its history, or its instrumentation.
+
+Creating a session sends the current source draft and
+execution configuration through the typed HTTP client.
+
+Supported settings include evaluation strategy, result
+policy, trace mode, entry binding, execution step limit,
+and result node limit.
+
+The backend compiles the submitted source and initializes
+an interactive session without executing evaluator
+transitions.
+
+After successful creation, the frontend stores the returned
+SessionProjection and displays the active session identity,
+configuration, execution status, and initial transition index.
+
+The application status indicator reflects the actual
+active session state rather than a fixed placeholder.
+
+The Core tab displays data from the active session's
+source_core projection. It must not recompile the current
+source draft or represent it as the active Core program.
+
+Core inspection is read-only. Initially it may display
+the structured Core node hierarchy; additional formatting
+belongs to synchronized visualization work.
+
+When the draft differs from the active session source,
+the interface indicates that the draft contains changes
+which have not been compiled into the active session.
+
+Source compilation or configuration errors are presented
+without discarding the source draft or replacing the
+previous active session.
+
+HTTP 422 responses are handled as validation or source
+compilation failures. Runtime execution errors are handled
+separately by subsequent execution controls.
+
+The frontend never implements evaluator transitions or
+modifies server-side execution state directly.
+
+Complete execution controls, historical navigation,
+synchronized state panels, and heap graph rendering
+belong to subsequent B08 work packages.

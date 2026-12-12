@@ -1,5 +1,6 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
+import { SourceEditor } from './components/SourceEditor'
 import './App.css'
 
 type Theme = 'light' | 'dark'
@@ -7,10 +8,6 @@ type CodeTab = 'source' | 'core'
 type GraphMode = 'closed' | 'contextual' | 'full'
 
 const THEME_KEY = 'lazy-lab-theme'
-
-const EXAMPLE_SOURCE = `main =
-  let { x = 1 + 2 }
-  in x + x`
 
 function initialTheme(): Theme {
   const saved = window.localStorage.getItem(THEME_KEY)
@@ -48,6 +45,7 @@ function Help({
 
 function App() {
   const [theme, setTheme] = useState<Theme>(initialTheme)
+  const [sourceDraft, setSourceDraft] = useState('main = 42')
   const [codeTab, setCodeTab] = useState<CodeTab>('source')
   const [graphMode, setGraphMode] = useState<GraphMode>('closed')
 
@@ -162,18 +160,13 @@ function App() {
               key={codeTab}
             >
               {codeTab === 'source' ? (
-                <>
-                  <div className="content-caption">
-                    Example preview — no session loaded
-                  </div>
-                  <pre><code>{EXAMPLE_SOURCE}</code></pre>
-                </>
+                <SourceEditor
+                  source={sourceDraft}
+                  onSourceChange={setSourceDraft}
+                />
               ) : (
                 <div className="empty-state">
-                  <strong>No compiled Core available</strong>
-                  <p>
-                    Create a session to inspect its Core representation.
-                  </p>
+                  <p>Create a session to inspect the Core representation.</p>
                 </div>
               )}
             </div>

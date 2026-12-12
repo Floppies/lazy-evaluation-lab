@@ -1,0 +1,62 @@
+
+.source-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 300px;
+  flex: 1;
+}
+
+.source-editor__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.source-editor__filename {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.source-editor__toolbar select {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface-alt);
+  cursor: pointer;
+}
+
+.source-editor__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.source-editor__textarea {
+  width: 100%;
+  min-height: 240px;
+  flex: 1;
+  padding: 16px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface-alt);
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  tab-size: 2;
+  transition: border-color 180ms ease;
+}
+
+.source-editor__textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.source-editor__error {
+  color: #dc2626;
+  font-size: 0.85rem;
+}
